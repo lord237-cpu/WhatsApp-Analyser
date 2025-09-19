@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  whatsapp-analyser:
+    build: .
+    container_name: whatsapp-analyser
+    ports:
+      - "3000:8080"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.whatsapp-analyser.rule=Host(`localhost`)"
+      - "traefik.http.services.whatsapp-analyser.loadbalancer.server.port=8080"
+    networks:
+      - whatsapp-network
+
+  # Service optionnel : Reverse proxy avec SSL automatique
+  traefik:
+    image: traefik:v2.10
+    container_name: traefik
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080"  # Dashboard Traefik
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./traefik:/etc/traefik
+    command:
+      - --api.dashboard=true
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --entrypoints.web.address=:80
+      - --entrypoints.websecure.address=:443
+      - --certificatesresolvers.letsencrypt.acme.tlschallenge=true
+      - --certificatesresolvers.letsencrypt.acme.email=your-email@example.com
+      - --certificatesresolvers.letsencrypt.acme.storage=/etc/traefik/acme.json
+    networks:
+      - whatsapp-network
+    profiles:
+      - production
+
+networks:
+  whatsapp-network:
+    driver: bridge
+
+# Volumes pour la persistance (si nécessaire)
+volumes:
+  traefik-data:
+    driver: local

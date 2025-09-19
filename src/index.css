@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-gray-200 dark:border-gray-700;
+  }
+  
+  body {
+    @apply min-h-screen transition-colors duration-300;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  /* Variables CSS personnalisées pour les thèmes */
+  :root {
+    --color-primary: #25D366;
+    --color-secondary: #128C7E;
+    --color-accent: #075E54;
+  }
+}
+
+@layer components {
+  .whatsapp-card {
+    @apply bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 p-6 transition-all duration-200 hover:shadow-xl;
+  }
+  
+  .whatsapp-button {
+    @apply font-medium py-3 px-6 rounded-lg transition-colors duration-200 flex items-center gap-2 text-white;
+    background-color: var(--color-primary);
+  }
+  
+  .whatsapp-button:hover {
+    background-color: var(--color-secondary);
+  }
+  
+  .stats-card {
+    @apply text-white rounded-xl p-6 shadow-lg;
+    background: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+  }
+  
+  .theme-bg {
+    background: var(--color-primary);
+  }
+  
+  .theme-text {
+    color: var(--color-primary);
+  }
+  
+  .theme-border {
+    border-color: var(--color-primary);
+  }
+}
